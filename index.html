@@ -3,679 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VSALES TECH | Webapps educativos de rotina, alimentação e hábitos</title>
-<meta name="description" content="VSALES TECH Comércio de Produtos Digitais LTDA. Webapps educativos de rotina, alimentação, treino e hábitos, liberados por e-mail logo após o pagamento.">
+<title>VSALES TECH | Webapps educativos que rodam no seu navegador</title>
+<meta name="description" content="VSALES TECH Comércio de Produtos Digitais LTDA. Webapps educativos de rotina, bem-estar e hábitos — acesso liberado por e-mail logo após o pagamento, sem download.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#14213D; --ink-2:#2B3A5C; --muted:#5A6782;
-  --paper:#F7F9FB; --white:#FFFFFF; --line:#DCE3EC;
-  --teal:#0E9F8E; --teal-deep:#0B7F72; --teal-soft:#DDF3F0;
-  --sand:#F3EBDD; --sun:#F2A93B;
-  --r-xl:28px; --r-lg:18px; --r-md:12px;
-  --wrap:1180px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img,svg{display:block}
-a{color:var(--teal-deep)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:20}
-.skip:focus{left:8px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* ---------- Header ---------- */
-.top{position:sticky;top:0;z-index:10;background:rgba(247,249,251,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
-.logo b{font-size:20px;font-weight:900;letter-spacing:-.03em}
-.top nav ul{list-style:none;margin:0;padding:0;display:flex;gap:28px}
-.top nav a{text-decoration:none;color:var(--ink-2);font-size:15px;font-weight:500}
-.top nav a:hover{color:var(--teal-deep)}
-.top .cta{padding:10px 18px;font-size:15px}
-@media (max-width:920px){.top nav{display:none}}
-
-/* ---------- Buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font:600 16px/1 "Schibsted Grotesk",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,transform .15s}
-.btn-teal{background:var(--teal);color:#fff}
-.btn-teal:hover{background:var(--teal-deep);color:#fff}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:var(--ink-2);color:#fff}
-.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-line:hover{background:var(--ink);color:#fff}
-.btn[aria-disabled="true"]{background:var(--line);color:var(--muted);cursor:not-allowed}
-
-/* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;padding:70px 0 90px}
-.hero::before{content:"";position:absolute;right:-180px;top:-140px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--teal-soft) 0,rgba(221,243,240,0) 68%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;color:var(--ink-2);margin-bottom:26px}
-.pill i{width:22px;height:22px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:0 0 24px}
-.hero h1 .soft{display:block;color:var(--teal-deep)}
-.hero .lead{font-size:20px;color:var(--muted);max-width:34ch;margin:0 0 34px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
-.assure{display:flex;flex-wrap:wrap;gap:22px;list-style:none;margin:0;padding:0}
-.assure li{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2);font-weight:500}
-@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:44px}}
-
-/* Phone */
-.stage{position:relative;display:flex;justify-content:center;min-height:620px}
-.phone{position:relative;width:310px;height:630px;border-radius:46px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(20,33,61,.55),0 0 0 1px rgba(20,33,61,.1);z-index:2}
-.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:var(--ink);z-index:3}
-.screen{width:100%;height:100%;border-radius:36px;background:var(--white);overflow:hidden;position:relative}
-.float{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 18px 40px -20px rgba(20,33,61,.35);padding:14px 16px;z-index:3;font-size:14px}
-.float b{display:block;font-size:15px}
-.float small{color:var(--muted)}
-.f1{left:0;top:-18px;animation:bob 6s ease-in-out infinite}
-.f2{right:0;bottom:-14px;animation:bob 6s ease-in-out -3s infinite}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media (max-width:520px){.f1,.f2{display:none}.stage{min-height:auto}}
-
-/* App UI kit (inside screens) */
-.app{padding:54px 18px 18px;height:100%;display:flex;flex-direction:column;gap:12px;font-size:13px}
-.app-top{display:flex;justify-content:space-between;align-items:center}
-.app-top b{font-size:17px;letter-spacing:-.02em}
-.app-top .av{width:30px;height:30px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:700;font-size:12px}
-.app-hello{color:var(--muted);margin-top:-6px}
+:root{--ink:#0D1526;--ink2:#1B2745;--muted:#5B6884;--paper:#F6F7FA;--white:#fff;--line:#E2E7F0;--gold:#C9A227;--gold2:#E8C766;--teal:#0E9F8E;--plum:#6D1B4E;--pink:#C2185B;--red:#B3122F;--cream:#F3EBDD;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;transition:.18s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1A1405;box-shadow:0 14px 30px -12px rgba(201,162,39,.7)}
+.btn-dark{background:var(--ink);color:#fff}.btn-line{border-color:#C6CFDF;color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--ink)}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,247,250,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
+.logo b{font-size:20px;font-weight:800;letter-spacing:-.02em}.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.top nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0}
+.top nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2)}
+.top nav a:hover{color:var(--gold)}
+@media(max-width:920px){.top nav{display:none}}
+/* hero */
+.hero{background:radial-gradient(900px 520px at 85% -10%,#2A3A66 0,transparent 60%),radial-gradient(700px 500px at -10% 110%,#3A2A10 0,transparent 55%),var(--ink);color:#EDF1F8;padding:96px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 15px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:26px}
+.hero h1{font-size:clamp(42px,5.6vw,72px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .lead{font-size:20px;color:#B9C3D8;max-width:36ch;margin:24px 0 34px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:40px}
+.assure{display:flex;flex-wrap:wrap;gap:24px;list-style:none;margin:0;padding:0;font-size:15px;color:#CBD4E6}
+.assure li{display:flex;gap:8px;align-items:center}.assure svg{flex:none}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding:60px 0}}
+/* phone mock */
+.stage{display:flex;justify-content:center;position:relative}
+.phone{width:300px;height:610px;border-radius:46px;background:#05080F;padding:12px;box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:92px;height:25px;border-radius:20px;background:#05080F;z-index:3}
+.screen{width:100%;height:100%;border-radius:36px;background:#fff;color:var(--ink);overflow:hidden;padding:52px 18px 18px;display:flex;flex-direction:column;gap:12px;font-size:13px}
+.app-top{display:flex;justify-content:space-between;align-items:center}.app-top b{font-size:17px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:700;font-size:12px}
+.hello{color:var(--muted);margin-top:-6px}
 .ring-card{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:18px;padding:14px}
-.ring-card b{font-size:15px;display:block}
-.ring-card small{opacity:.75}
-.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.task{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;user-select:none}
-.task .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.ring-card b{display:block;font-size:15px}.ring-card small{opacity:.75}
+.task{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;user-select:none}
+.task .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font-size:12px}
 .task.done .box{background:var(--teal);border-color:var(--teal)}
-.task .box svg{opacity:0;transition:opacity .2s}
-.task.done .box svg{opacity:1}
-.task.done span{color:var(--muted);text-decoration:line-through}
-.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mini{background:var(--teal-soft);border-radius:12px;padding:10px}
-.mini.sand{background:var(--sand)}
-.mini b{font-size:16px;display:block}
-.bar{height:6px;border-radius:6px;background:rgba(20,33,61,.12);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal);border-radius:6px}
-.mini.sand .bar i{background:var(--sun)}
-.tabbar{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}
-.tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px}
-.tabbar .on{color:var(--teal-deep);font-weight:700}
-.chip-row{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.recipe{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.recipe .ph{height:96px;background:linear-gradient(135deg,#F7D9A8,#E9B872 55%,#C98A3E);position:relative}
-.recipe .ph::after{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle,#FFF6E6 0 46%,#F4E0BD 47% 60%,transparent 61%)}
-.recipe .meta{padding:10px 12px}
-.recipe .meta b{display:block;font-size:14px}
-.swap{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
-.swap s{color:var(--muted)}
-.grid30{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.grid30 i{aspect-ratio:1;border-radius:7px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:10px;color:var(--muted)}
-.grid30 i.d{background:var(--teal);border-color:var(--teal);color:#fff}
-.grid30 i.t{background:var(--ink);border-color:var(--ink);color:#fff}
-.level{display:flex;gap:6px}
-.level span{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12px}
-.level .on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.ex{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.ex .th{width:44px;height:44px;border-radius:10px;background:linear-gradient(160deg,var(--ink),var(--ink-2));display:grid;place-items:center;flex:none}
-.ex b{display:block;font-size:13px}
-.ex small{color:var(--muted)}
-.timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--teal)}
-.timeline li.ok::before{background:var(--teal)}
-.timeline b{display:block;font-size:13px}
-.timeline small{color:var(--muted)}
-
-/* ---------- Trust ribbon ---------- */
-.ribbon{background:var(--ink);color:#E6ECF5}
+.task.done span:last-child{color:var(--muted);text-decoration:line-through}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:#DDF3F0;border-radius:12px;padding:10px}.mini.sand{background:var(--cream)}
+.mini b{display:block;font-size:16px}.bar{height:6px;border-radius:6px;background:rgba(13,21,38,.12);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}.mini.sand .bar i{background:var(--gold)}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:11px}
+.tabbar .on{color:var(--teal);font-weight:700}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 22px 44px -18px rgba(0,0,0,.5);padding:13px 16px;font-size:14px;z-index:4}
+.float b{display:block}.float small{color:var(--muted)}
+.f1{left:0;top:6px;animation:bob 6s ease-in-out infinite}.f2{right:0;bottom:2px;animation:bob 6s ease-in-out -3s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:560px){.float{display:none}}
+/* ribbon */
+.ribbon{background:#fff;border-bottom:1px solid var(--line)}
 .ribbon .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.ribbon div{padding:26px 22px;border-right:1px solid rgba(255,255,255,.1);display:flex;gap:14px;align-items:flex-start}
-.ribbon div:last-child{border-right:0}
-.ribbon b{display:block;color:#fff;font-size:16px}
-.ribbon span{font-size:14px;color:#AEB9CC}
-.ribbon svg{flex:none;margin-top:2px}
-@media (max-width:860px){.ribbon .wrap{grid-template-columns:1fr 1fr}.ribbon div:nth-child(2){border-right:0}.ribbon div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}}
-@media (max-width:480px){.ribbon .wrap{grid-template-columns:1fr}.ribbon div{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}}
-
-/* ---------- Sections ---------- */
-section.sec{padding:100px 0}
-.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:52px}
-.sec-head h2{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.04em;font-weight:900;margin:0}
-.sec-head p{margin:0;color:var(--muted);font-size:18px;max-width:46ch}
-@media (max-width:860px){.sec-head{grid-template-columns:1fr;gap:16px}}
-
-/* ---------- Showcase ---------- */
-.showcase{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sc{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:start}
-.sc-list{display:flex;flex-direction:column;gap:8px;position:sticky;top:96px}
-.sc-tab{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;text-align:left;background:transparent;border:1.5px solid transparent;border-radius:var(--r-lg);padding:14px;cursor:pointer;font:inherit;color:inherit;transition:background .15s,border-color .15s}
-.sc-tab:hover{background:var(--paper)}
-.sc-tab[aria-selected="true"]{background:var(--paper);border-color:var(--ink)}
-.sc-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--teal-soft)}
-.sc-tab[aria-selected="true"] .sc-ico{background:var(--ink)}
-.sc-tab[aria-selected="true"] .sc-ico svg{stroke:#fff}
-.sc-tab b{display:block;font-size:17px;letter-spacing:-.01em}
-.sc-tab small{color:var(--muted);font-size:14px;line-height:1.35;display:block}
-.sc-tab .pr{font-weight:700;font-size:15px;white-space:nowrap}
-.sc-panel{display:grid;grid-template-columns:290px 1fr;gap:40px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:36px}
-.sc-panel .phone{width:270px;height:550px;border-radius:40px;padding:10px;box-shadow:0 30px 60px -30px rgba(20,33,61,.5)}
-.sc-panel .phone::before{top:18px;width:80px;height:22px}
-.sc-panel .screen{border-radius:31px}
-.sc-info h3{font-size:34px;letter-spacing:-.035em;margin:0 0 6px;line-height:1.05}
-.sc-info .tag{display:inline-block;background:var(--teal-soft);color:var(--teal-deep);font-weight:600;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:16px}
-.sc-info p{margin:0 0 18px;max-width:52ch}
-.sc-info h4{margin:22px 0 8px;font-size:15px;color:var(--muted);font-weight:600}
-.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
-.checks li{display:flex;gap:8px;align-items:flex-start;font-size:16px}
-.checks svg{flex:none;margin-top:4px}
-.buybox{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
-.buybox .price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
-.buybox .price b{font-size:30px;letter-spacing:-.03em}
-.buybox .price b.np{font-size:18px;letter-spacing:0}
-.buybox .price span{color:var(--muted);font-size:15px}
-.langs{border:0;margin:0 0 16px;padding:0;display:flex;gap:8px;flex-wrap:wrap}
-.langs legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
-.langs label{position:relative}
-.langs input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.langs span{display:inline-block;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);font-size:15px}
-.langs input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
-.langs input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-.buybox .terms{font-size:14px;color:var(--muted);margin:14px 0 0}
-.sc-panel.swap-in{animation:fadeIn .35s ease}
-@keyframes fadeIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (max-width:1080px){.sc{grid-template-columns:1fr}.sc-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.sc-tab{min-width:230px}}
-@media (max-width:760px){.sc-panel{grid-template-columns:1fr;padding:22px}.sc-panel .phone{margin:0 auto}.checks{grid-template-columns:1fr}}
-
-/* ---------- About / company ---------- */
-.company{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.company p{max-width:56ch;margin:0 0 18px}
-.values{display:grid;gap:14px;margin-top:28px}
-.value{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
-.value .vi{width:44px;height:44px;border-radius:12px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center}
-.value b{display:block}
-.value span{color:var(--muted);font-size:16px}
-.card-id{background:var(--white);border-radius:var(--r-xl);border:1.5px solid var(--ink);overflow:hidden;box-shadow:14px 14px 0 var(--teal)}
-.card-id header{background:var(--ink);color:#fff;padding:20px 26px;display:flex;justify-content:space-between;align-items:center}
-.card-id header b{font-size:17px}
-.card-id header span{font-size:13px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
-.card-id dl{margin:0;padding:8px 26px 22px}
-.card-id .r{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.card-id .r:last-child{border-bottom:0}
-.card-id dt{color:var(--muted);font-size:14px}
-.card-id dd{margin:0;font-weight:600;font-size:15px;word-break:break-word}
-@media (max-width:900px){.company{grid-template-columns:1fr}.card-id{box-shadow:8px 8px 0 var(--teal)}}
-
-/* ---------- Steps ---------- */
-.journey{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:56px;position:relative;overflow:hidden}
-.journey::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(14,159,142,.45),transparent 70%)}
-.journey h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.04em;line-height:1.05;margin:0 0 10px;font-weight:900}
-.journey > p{color:#AEB9CC;margin:0 0 40px;max-width:52ch}
+.ribbon div{padding:24px 20px;border-right:1px solid var(--line);display:flex;gap:13px;align-items:flex-start}
+.ribbon div:last-child{border-right:0}.ribbon b{display:block}.ribbon span{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.ribbon .wrap{grid-template-columns:1fr 1fr}}
+/* sections */
+section.sec{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:52px}
+.sec-head .kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.sec-head h2{font-size:clamp(34px,4.2vw,52px)}
+.sec-head p{color:var(--muted);font-size:18px;margin:18px 0 0}
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:1000px){.products{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 34px 60px -28px rgba(13,21,38,.35)}
+.cover{height:230px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at 90% -20%,rgba(255,255,255,.35),transparent 60%)}
+.cover>*{position:relative;z-index:1}
+.cover .lang{position:absolute;top:18px;left:24px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 11px;border-radius:999px}
+.cover h3{font-size:31px}
+.cover p{margin:6px 0 0;opacity:.88;font-size:15px}
+.c-vital{background:linear-gradient(150deg,#2A050B,#7A0C24 55%,var(--red))}
+.c-silent{background:linear-gradient(150deg,#2B0A20,#5C1747 55%,var(--pink))}
+.c-yaourt{background:linear-gradient(150deg,#7A3B12,#C26A1B 55%,#E89B3C)}
+.card .body{padding:26px;display:flex;flex-direction:column;gap:16px;flex:1}
+.card .body>p{margin:0;color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15.5px}
+.checks li{display:flex;gap:9px;align-items:flex-start}.checks svg{flex:none;margin-top:3px}
+.buy{margin-top:auto;border-top:1px dashed var(--line);padding-top:20px}
+.price{display:flex;align-items:baseline;gap:9px;margin-bottom:5px}
+.price b{font-size:34px;letter-spacing:-.03em}.price span{color:var(--muted);font-size:14px}
+.buy small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:15px}
+.buy .btn{width:100%}
+.btn-red{background:var(--red);color:#fff}.btn-pink{background:var(--pink);color:#fff}.btn-amber{background:#C26A1B;color:#fff}
+/* how */
+.how{background:var(--ink);color:#EDF1F8;border-radius:30px;padding:58px;position:relative;overflow:hidden}
+.how::after{content:"";position:absolute;right:-130px;bottom:-170px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.4),transparent 70%)}
+.how h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:12px}
+.how>p{color:#AEB9CC;max-width:54ch;margin:0 0 42px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;position:relative;z-index:1}
-.steps li{counter-increment:s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:22px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal);font-weight:800;margin-bottom:16px}
-.steps b{display:block;font-size:18px;margin-bottom:6px}
-.steps span{color:#C2CBDA;font-size:15px}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.journey{padding:36px 24px}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-
-/* ---------- Policies ---------- */
-.pol{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}
+.steps li{counter-increment:s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1A1405;font-weight:800;margin-bottom:16px}
+.steps b{display:block;font-size:18px;margin-bottom:6px}.steps span{color:#C2CBDA;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.how{padding:36px 24px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* company */
+.company{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.company p{color:var(--ink2);max-width:56ch}
+.values{display:grid;gap:16px;margin-top:30px}
+.value{display:grid;grid-template-columns:46px 1fr;gap:15px}
+.value .vi{width:46px;height:46px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.value b{display:block}.value span{color:var(--muted);font-size:15.5px}
+.card-id{background:#fff;border-radius:26px;border:1.5px solid var(--ink);overflow:hidden;box-shadow:14px 14px 0 var(--gold)}
+.card-id header{background:var(--ink);color:#fff;padding:20px 26px;display:flex;justify-content:space-between;align-items:center}
+.card-id header span{font-size:13px;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 11px}
+.card-id dl{margin:0;padding:8px 26px 22px}
+.card-id .r{display:grid;grid-template-columns:125px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.card-id .r:last-child{border-bottom:0}
+.card-id dt{color:var(--muted);font-size:14px}.card-id dd{margin:0;font-weight:600;font-size:15px;word-break:break-word}
+@media(max-width:900px){.company{grid-template-columns:1fr}.card-id{box-shadow:8px 8px 0 var(--gold)}}
+/* policies */
+.pol{display:grid;grid-template-columns:270px 1fr;gap:36px;align-items:start}
 .pol-tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:96px}
-.pol-tabs button{text-align:left;font:600 16px "Schibsted Grotesk",sans-serif;background:transparent;border:0;border-left:3px solid var(--line);padding:12px 16px;cursor:pointer;color:var(--ink-2)}
-.pol-tabs button[aria-selected="true"]{border-left-color:var(--teal);color:var(--ink);background:var(--white)}
-.pol-body{background:var(--white);border:1px solid var(--line);border-radius:var(--r-xl);padding:40px}
+.pol-tabs button{text-align:left;font:600 16px Inter,sans-serif;background:transparent;border:0;border-left:3px solid var(--line);padding:12px 16px;cursor:pointer;color:var(--muted)}
+.pol-tabs button[aria-selected="true"]{border-left-color:var(--gold);color:var(--ink);background:#fff}
+.pol-body{background:#fff;border:1px solid var(--line);border-radius:26px;padding:42px}
 .pol-body section[hidden]{display:none}
-.pol-body h3{font-size:28px;letter-spacing:-.03em;margin:0 0 4px}
-.pol-body .upd{color:var(--muted);font-size:14px;margin:0 0 20px}
+.pol-body h3{font-size:29px}.pol-body .upd{color:var(--muted);font-size:14px;margin:6px 0 20px}
 .pol-body h4{margin:24px 0 6px;font-size:17px}
 .pol-body p,.pol-body li{color:#2D3A55;max-width:72ch}
-.highlight{background:var(--teal-soft);border-radius:var(--r-md);padding:16px 18px;margin:8px 0 6px}
-.highlight b{color:var(--teal-deep)}
-@media (max-width:860px){.pol{grid-template-columns:1fr}.pol-tabs{position:static;flex-direction:row;overflow-x:auto}.pol-tabs button{border-left:0;border-bottom:3px solid var(--line);white-space:nowrap}.pol-tabs button[aria-selected="true"]{border-bottom-color:var(--teal)}.pol-body{padding:24px}}
-
-/* ---------- FAQ ---------- */
+.highlight{background:#FBF3DC;border-radius:14px;padding:16px 18px}
+@media(max-width:860px){.pol{grid-template-columns:1fr}.pol-tabs{position:static;flex-direction:row;overflow-x:auto}.pol-body{padding:24px}}
+/* faq + contact */
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
-.faq details{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:0 22px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px}
 .faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--teal-deep);transition:transform .2s}
+.faq summary::after{content:"+";font-size:22px;color:var(--gold);transition:.2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:0 0 20px;color:var(--muted)}
-@media (max-width:760px){.faq{grid-template-columns:1fr}}
-
-/* ---------- Contact ---------- */
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
 .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
-.contact .big{background:var(--teal);color:#fff;border-radius:var(--r-xl);padding:44px;position:relative;overflow:hidden}
-.contact .big h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.04em;line-height:1.05;margin:0 0 12px;font-weight:900}
-.contact .big p{margin:0 0 26px;color:#E3F7F4;max-width:44ch}
-.contact .big a.mail{display:inline-block;font-size:clamp(20px,2.4vw,28px);font-weight:800;color:#fff;word-break:break-all}
-.contact .side{background:var(--white);border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;display:flex;flex-direction:column;gap:16px}
-.contact .side div b{display:block}
-.contact .side div span{color:var(--muted);font-size:15px}
-@media (max-width:860px){.contact{grid-template-columns:1fr}.contact .big{padding:30px}}
-
-/* ---------- Footer ---------- */
-footer{background:var(--ink);color:#AEB9CC;padding:60px 0 34px;margin-top:100px;font-size:15px}
+.contact .big{background:linear-gradient(140deg,var(--ink2),var(--ink));color:#fff;border-radius:26px;padding:46px}
+.contact .big h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:12px}
+.contact .big p{color:#B9C3D8;max-width:44ch}
+.contact .big a.mail{font-size:clamp(19px,2.4vw,27px);font-weight:800;color:var(--gold2);word-break:break-all}
+.contact .side{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.contact .side b{display:block}.contact .side span{color:var(--muted);font-size:15px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.contact .big{padding:30px}}
+footer{background:var(--ink);color:#AEB9CC;padding:64px 0 34px;margin-top:100px;font-size:15px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:36px}
 footer b{color:#fff;display:block;margin-bottom:10px}
-footer a{color:#AEB9CC;text-decoration:none}
-footer a:hover{color:#fff}
-footer ul{list-style:none;margin:0;padding:0}
-footer li{margin-bottom:6px}
-footer .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-footer .pay span{border:1px solid #34405A;border-radius:8px;padding:4px 10px;font-size:13px;color:#DCE3EC}
-footer .fine{border-top:1px solid #2A3654;padding-top:22px;font-size:13px;color:#8C98AE}
-@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer a{color:#AEB9CC;text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay span{border:1px solid #34405A;border-radius:8px;padding:4px 10px;font-size:13px;color:#DCE3EC}
+.fine{border-top:1px solid #2A3654;padding-top:22px;font-size:13px;color:#8C98AE}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></g></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
-<!-- SVG icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-6 9-7"/></g></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14.5l2 2 4-4"/></g></symbol>
-    <symbol id="i-dumb" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10"/></g></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></g></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></g></symbol>
-    <symbol id="i-device" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></g></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></g></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></g></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></g></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></symbol>
-  </defs>
-</svg>
+<header class="top"><div class="wrap">
+<a class="logo" href="#inicio" aria-label="VSALES TECH, início">
+<span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5l8 14 8-14" fill="none" stroke="#E8C766" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span><b>VSALES TECH</b><small>Produtos digitais</small></span></a>
+<nav aria-label="Principal"><ul>
+<li><a href="#webapps">Webapps</a></li><li><a href="#empresa">A empresa</a></li>
+<li><a href="#como-funciona">Como funciona</a></li><li><a href="#politicas">Reembolso e termos</a></li>
+<li><a href="#atendimento">Atendimento</a></li></ul></nav>
+<a class="btn btn-dark" href="#webapps" style="padding:11px 20px;font-size:15px">Ver webapps</a>
+</div></header>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="VSALES TECH, início">
-      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 5l8 14 8-14" fill="none" stroke="#0E9F8E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <b>VSALES TECH</b>
-    </a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#webapps">Webapps</a></li>
-        <li><a href="#empresa">A empresa</a></li>
-        <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#politicas">Reembolso e termos</a></li>
-        <li><a href="#atendimento">Atendimento</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-ink cta" href="#webapps">Ver webapps</a>
-  </div>
-</header>
-
-<main id="conteudo">
-
-<!-- ================= HERO ================= -->
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <span class="pill"><i><svg width="13" height="13" style="color:#fff"><use href="#i-check"/></svg></i>Acesso liberado no e-mail logo após o pagamento</span>
-      <h1>Sua rotina organizada, <span class="soft">um dia de cada vez.</span></h1>
-      <p class="lead">Webapps educativos de alimentação, treino, sono e hábitos. Abra no celular ou no computador, em espanhol, francês ou italiano.</p>
-      <div class="actions">
-        <a class="btn btn-teal" href="#webapps">Conhecer os webapps</a>
-        <a class="btn btn-line" href="#politicas">Reembolso em 7 dias</a>
-      </div>
-      <ul class="assure">
-        <li><svg width="20" height="20" stroke="#0E9F8E"><use href="#i-device"/></svg>Sem download</li>
-        <li><svg width="20" height="20" stroke="#0E9F8E"><use href="#i-globe"/></svg>3 idiomas</li>
-        <li><svg width="20" height="20" stroke="#0E9F8E"><use href="#i-shield"/></svg>Pagamento seguro</li>
-      </ul>
-    </div>
-
-    <div class="stage" aria-label="Prévia do webapp VitalApp">
-      <div class="float f1"><b>Semana 2 de 8</b><small>Rotina em andamento</small></div>
-      <div class="phone">
-        <div class="screen">
-          <div class="app">
-            <div class="app-top"><b>VitalApp</b><span class="av">TR</span></div>
-            <div class="app-hello">Bom dia. Esta é a sua rotina de hoje.</div>
-            <div class="ring-card">
-              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
-                <circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/>
-                <circle id="heroRing" cx="28" cy="28" r="23" fill="none" stroke="#0E9F8E" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 28 28)" style="transition:stroke-dashoffset .5s ease"/>
-              </svg>
-              <div><b id="heroCount">0 de 4 concluídas</b><small>Toque nas tarefas para marcar</small></div>
-            </div>
-            <ul class="tasks" id="heroTasks">
-              <li class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box"><svg width="14" height="14" style="color:#fff"><use href="#i-check"/></svg></span><span>Café da manhã equilibrado</span></li>
-              <li class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box"><svg width="14" height="14" style="color:#fff"><use href="#i-check"/></svg></span><span>Caminhada leve de 20 min</span></li>
-              <li class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box"><svg width="14" height="14" style="color:#fff"><use href="#i-check"/></svg></span><span>2 litros de água</span></li>
-              <li class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box"><svg width="14" height="14" style="color:#fff"><use href="#i-check"/></svg></span><span>Desligar telas às 22h</span></li>
-            </ul>
-            <div class="mini-stats">
-              <div class="mini"><small>Sono</small><b>7h 20</b><div class="bar"><i style="width:82%"></i></div></div>
-              <div class="mini sand"><small>Passos</small><b>6.480</b><div class="bar"><i style="width:65%"></i></div></div>
-            </div>
-            <div class="tabbar"><span class="on">Hoje</span><span>Semanas</span><span>Hábitos</span><span>Perfil</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="float f2"><b>Hábito em sequência</b><small>5 dias seguidos</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= RIBBON ================= -->
-<div class="ribbon">
-  <div class="wrap">
-    <div><svg width="24" height="24" stroke="#0E9F8E"><use href="#i-mail"/></svg><p style="margin:0"><b>Entrega imediata</b><span>Link enviado por e-mail</span></p></div>
-    <div><svg width="24" height="24" stroke="#0E9F8E"><use href="#i-device"/></svg><p style="margin:0"><b>Celular e computador</b><span>Abre em qualquer navegador</span></p></div>
-    <div><svg width="24" height="24" stroke="#0E9F8E"><use href="#i-globe"/></svg><p style="margin:0"><b>Espanhol, francês e italiano</b><span>Você escolhe antes de pagar</span></p></div>
-    <div><svg width="24" height="24" stroke="#0E9F8E"><use href="#i-shield"/></svg><p style="margin:0"><b>Reembolso em 7 dias</b><span>Pedido simples por e-mail</span></p></div>
-  </div>
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+<div>
+<span class="eyebrow">● Acesso por e-mail após o pagamento</span>
+<h1>Webapps educativos, direto no <em>seu navegador.</em></h1>
+<p class="lead">Criamos programas digitais de rotina, bem-estar e hábitos. Sem download, sem instalação: você compra, recebe o link no e-mail e abre no celular ou no computador.</p>
+<div class="actions">
+<a class="btn btn-gold" href="#webapps">Conhecer os webapps</a>
+<a class="btn" href="#politicas" style="border-color:rgba(255,255,255,.4);color:#fff">Reembolso em 7 dias</a>
 </div>
+<ul class="assure">
+<li><svg width="20" height="20" stroke="#E8C766"><use href="#i-device"/></svg>Sem download</li>
+<li><svg width="20" height="20" stroke="#E8C766"><use href="#i-globe"/></svg>Francês e inglês</li>
+<li><svg width="20" height="20" stroke="#E8C766"><use href="#i-shield"/></svg>Pagamento seguro</li>
+</ul>
+</div>
+<div class="stage" aria-label="Prévia de um webapp VSALES TECH">
+<div class="float f1"><b>Dia 14 de 40</b><small>Rotina em andamento</small></div>
+<div class="phone"><div class="screen">
+<div class="app-top"><b>Meu programa</b><span class="av">TR</span></div>
+<div class="hello">Bom dia. Esta é a sua rotina de hoje.</div>
+<div class="ring-card">
+<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle id="heroRing" cx="28" cy="28" r="23" fill="none" stroke="#0E9F8E" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 28 28)" style="transition:stroke-dashoffset .5s ease"/></svg>
+<div><b id="heroCount">0 de 4 concluídas</b><small>Toque nas tarefas para marcar</small></div></div>
+<div id="heroTasks" style="display:grid;gap:8px">
+<div class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box">✓</span><span>Leitura do dia</span></div>
+<div class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box">✓</span><span>Caminhada leve de 20 min</span></div>
+<div class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box">✓</span><span>2 litros de água</span></div>
+<div class="task" tabindex="0" role="checkbox" aria-checked="false"><span class="box">✓</span><span>Desligar telas às 22h</span></div>
+</div>
+<div class="minis">
+<div class="mini"><small>Sono</small><b>7h 20</b><div class="bar"><i style="width:82%"></i></div></div>
+<div class="mini sand"><small>Sequência</small><b>9 dias</b><div class="bar"><i style="width:65%"></i></div></div>
+</div>
+<div class="tabbar"><span class="on">Hoje</span><span>Programa</span><span>Hábitos</span><span>Perfil</span></div>
+</div></div>
+<div class="float f2"><b>Hábito em sequência</b><small>5 dias seguidos</small></div>
+</div>
+</div></section>
 
-<!-- ================= SHOWCASE ================= -->
-<section class="sec showcase" id="webapps">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Cinco webapps, um objetivo: uma rotina que você consegue manter.</h2>
-      <p>Escolha um webapp para ver como ele funciona por dentro, o que inclui e o preço. Depois selecione o idioma e siga para o pagamento.</p>
-    </div>
-    <div class="sc">
-      <div class="sc-list" role="tablist" aria-label="Webapps" id="scList"></div>
-      <div class="sc-panel" id="scPanel" role="tabpanel"></div>
-    </div>
-  </div>
-</section>
+<div class="ribbon"><div class="wrap">
+<div><svg width="24" height="24" stroke="#C9A227"><use href="#i-mail"/></svg><p style="margin:0"><b>Entrega imediata</b><span>Link enviado por e-mail</span></p></div>
+<div><svg width="24" height="24" stroke="#C9A227"><use href="#i-device"/></svg><p style="margin:0"><b>Celular e computador</b><span>Abre em qualquer navegador</span></p></div>
+<div><svg width="24" height="24" stroke="#C9A227"><use href="#i-globe"/></svg><p style="margin:0"><b>Clientes no mundo todo</b><span>Conteúdo em francês e inglês</span></p></div>
+<div><svg width="24" height="24" stroke="#C9A227"><use href="#i-shield"/></svg><p style="margin:0"><b>Reembolso em 7 dias</b><span>Pedido simples por e-mail</span></p></div>
+</div></div>
 
-<!-- ================= COMPANY ================= -->
-<section class="sec" id="empresa">
-  <div class="wrap company">
-    <div>
-      <div class="sec-head" style="grid-template-columns:1fr;margin-bottom:24px"><h2>Uma empresa brasileira de produtos digitais.</h2></div>
-      <p>A VSALES TECH Comércio de Produtos Digitais LTDA cria e comercializa webapps educativos sobre rotina, alimentação, atividade física, sono e hábitos. Transformamos orientações práticas em programas organizados, fáceis de acessar e de seguir.</p>
-      <p>Atendemos clientes no Brasil e em outros países, com conteúdo em espanhol, francês e italiano.</p>
-      <div class="values">
-        <div class="value"><span class="vi"><svg width="22" height="22" stroke="#14213D"><use href="#i-book"/></svg></span><div><b>Conteúdo educativo</b><span>Ensinamos hábitos e organizamos rotinas. Não fazemos diagnóstico, não indicamos tratamento e não prometemos resultados.</span></div></div>
-        <div class="value"><span class="vi"><svg width="22" height="22" stroke="#14213D"><use href="#i-eye"/></svg></span><div><b>Transparência</b><span>O que está nesta página é o que você recebe, com preço e regras de reembolso claros antes da compra.</span></div></div>
-        <div class="value"><span class="vi"><svg width="22" height="22" stroke="#14213D"><use href="#i-chat"/></svg></span><div><b>Atendimento de verdade</b><span>Dúvidas, cancelamentos e reembolsos resolvidos por e-mail em até 2 dias úteis.</span></div></div>
-      </div>
-    </div>
-    <article class="card-id" aria-labelledby="cid">
-      <header><b id="cid">Dados da empresa</b><span>Brasil</span></header>
-      <dl>
-        <div class="r"><dt>Razão social</dt><dd>VSALES TECH COMERCIO DE PRODUTOS DIGITAIS LTDA</dd></div>
-        <div class="r"><dt>Nome fantasia</dt><dd>VSALES TECH</dd></div>
-        <div class="r"><dt>CNPJ</dt><dd>69.193.751/0001-78</dd></div>
-        <div class="r"><dt>Endereço</dt><dd>R. Baturité, 1801, Sala 04, Mangueiral, Horizonte - CE, 62880-602</dd></div>
-        <div class="r"><dt>Atendimento</dt><dd><a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a></dd></div>
-        <div class="r"><dt>Entrega</dt><dd>Digital, por e-mail</dd></div>
-      </dl>
-    </article>
-  </div>
-</section>
+<section class="sec" id="webapps"><div class="wrap">
+<div class="sec-head">
+<div class="kick">Nossos webapps</div>
+<h2>Três programas, um objetivo: uma rotina que você consegue manter.</h2>
+<p>Todos são produtos digitais educativos, acessados pelo navegador. O preço abaixo é o preço final confirmado no checkout, sem surpresas.</p>
+</div>
+<div class="products">
 
-<!-- ================= JOURNEY ================= -->
-<section id="como-funciona">
-  <div class="wrap">
-    <div class="journey">
-      <h2>Do pagamento ao acesso em poucos minutos.</h2>
-      <p>Todos os produtos são webapps. Não há envio físico nem instalação.</p>
-      <ol class="steps">
-        <li><b>Escolha o webapp</b><span>Veja o que cada um inclui e o preço.</span></li>
-        <li><b>Escolha o idioma</b><span>Espanhol, francês ou italiano.</span></li>
-        <li><b>Pague com segurança</b><span>Checkout com cartão ou PayPal.</span></li>
-        <li><b>Receba o acesso</b><span>O link chega no seu e-mail após a aprovação.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
+<article class="card">
+<div class="cover c-vital"><span class="lang">Français · Webapp</span>
+<h3>Protocolo Vitalité</h3><p>Rotina e bem-estar masculino, passo a passo</p></div>
+<div class="body">
+<p>Programa digital educativo para homens acima dos 40 anos organizarem alimentação, sono, atividade física e hábitos do dia a dia, em um aplicativo que abre direto no navegador.</p>
+<ul class="checks">
+<li><svg width="18" height="18" style="color:#B3122F"><use href="#i-check"/></svg>Rotina diária organizada por etapas</li>
+<li><svg width="18" height="18" style="color:#B3122F"><use href="#i-check"/></svg>Orientações de alimentação e sono</li>
+<li><svg width="18" height="18" style="color:#B3122F"><use href="#i-check"/></svg>Acesso imediato por e-mail</li>
+<li><svg width="18" height="18" style="color:#B3122F"><use href="#i-check"/></svg>Conteúdo em francês</li>
+</ul>
+<div class="buy">
+<div class="price"><b>€27</b><span>pagamento único</span></div>
+<small>Checkout seguro KashPay · acesso liberado no e-mail após a aprovação</small>
+<a class="btn btn-red" href="https://pay.vsalestech.shop/checkout/checkout-1797989146121" rel="noopener">Comprar o Protocolo Vitalité</a>
+</div></div></article>
 
-<!-- ================= POLICIES ================= -->
-<section class="sec" id="politicas">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Regras claras antes da compra.</h2>
-      <p>Reembolso, termos de uso e privacidade que valem para todas as compras feitas neste site.</p>
-    </div>
-    <div class="pol">
-      <div class="pol-tabs" role="tablist" aria-label="Políticas">
-        <button role="tab" aria-selected="true" aria-controls="p-reembolso" id="t-reembolso">Reembolso e cancelamento</button>
-        <button role="tab" aria-selected="false" aria-controls="p-termos" id="t-termos">Termos de uso</button>
-        <button role="tab" aria-selected="false" aria-controls="p-privacidade" id="t-privacidade">Privacidade</button>
-      </div>
-      <div class="pol-body">
-        <section id="p-reembolso" role="tabpanel" aria-labelledby="t-reembolso">
-          <h3 id="reembolso">Reembolso e cancelamento</h3>
-          <p class="upd">Atualizada em 30 de novembro de 2026</p>
-          <div class="highlight"><b>Reembolso integral em até 7 dias</b> após a compra ou após cada cobrança de assinatura, sem precisar explicar o motivo, conforme o artigo 49 do Código de Defesa do Consumidor.</div>
-          <h4>Como pedir</h4>
-          <p>Envie um e-mail para <a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a> com o e-mail usado na compra e o nome do webapp. Respondemos em até 2 dias úteis.</p>
-          <h4>Como o valor é devolvido</h4>
-          <p>O estorno é feito pelo mesmo meio de pagamento da compra (cartão ou PayPal). O prazo para o valor aparecer depende da operadora ou do banco: normalmente até 2 faturas no cartão e até 5 dias úteis no PayPal.</p>
-          <h4>Assinaturas</h4>
-          <p>Webapps por assinatura renovam automaticamente no mesmo dia de cada mês. Você pode cancelar a qualquer momento por e-mail, sem multa e sem fidelidade. O acesso continua até o fim do período já pago e não há novas cobranças após o cancelamento.</p>
-          <h4>Após o reembolso</h4>
-          <p>O acesso ao webapp é encerrado quando o reembolso é aprovado.</p>
-        </section>
-        <section id="p-termos" role="tabpanel" aria-labelledby="t-termos" hidden>
-          <h3 id="termos">Termos de uso</h3>
-          <p class="upd">Atualizados em 30 de novembro de 2026</p>
-          <h4>Quem vende</h4>
-          <p>VSALES TECH COMERCIO DE PRODUTOS DIGITAIS LTDA, CNPJ 69.193.751/0001-78, R. Baturité, 1801, Sala 04, Mangueiral, Horizonte - CE, 62880-602, Brasil.</p>
-          <h4>O que você compra</h4>
-          <p>Uma licença pessoal e intransferível de acesso a um webapp educativo, pelo período contratado. O conteúdo não pode ser copiado, revendido ou compartilhado.</p>
-          <h4>Natureza do conteúdo</h4>
-          <p>Os webapps têm caráter exclusivamente educativo e informativo. Não fazem diagnóstico, não indicam tratamento e não substituem médicos, nutricionistas ou educadores físicos. Antes de mudar sua alimentação ou começar atividades físicas, consulte um profissional de saúde. Os resultados variam de pessoa para pessoa e não são garantidos.</p>
-          <h4>Pagamento e preços</h4>
-          <p>Os preços aparecem nesta página e são confirmados no checkout antes da compra, com a moeda e, para assinaturas, a periodicidade da cobrança.</p>
-          <h4>Disponibilidade</h4>
-          <p>Mantemos os webapps disponíveis o tempo todo. Manutenções planejadas são avisadas por e-mail.</p>
-          <h4>Alterações e foro</h4>
-          <p>Estes termos podem ser atualizados; vale sempre a versão publicada nesta página. Aplica-se a legislação brasileira e fica eleito o foro do domicílio do consumidor.</p>
-        </section>
-        <section id="p-privacidade" role="tabpanel" aria-labelledby="t-privacidade" hidden>
-          <h3 id="privacidade">Política de privacidade</h3>
-          <p class="upd">Atualizada em 30 de novembro de 2026</p>
-          <h4>Dados que coletamos</h4>
-          <p>Nome, e-mail, país e dados da transação (produto, valor e data). Os dados do cartão são processados pelo checkout e pelo PayPal; nós não temos acesso a eles.</p>
-          <h4>Para que usamos</h4>
-          <ul><li>Liberar o acesso ao webapp comprado.</li><li>Prestar atendimento e processar cancelamentos e reembolsos.</li><li>Cumprir obrigações fiscais e legais.</li></ul>
-          <h4>Compartilhamento</h4>
-          <p>Somente com os parceiros necessários para a compra e a entrega: plataforma de checkout, processadores de pagamento e hospedagem. Não vendemos dados pessoais.</p>
-          <h4>Seus direitos</h4>
-          <p>Pela LGPD e pelo RGPD europeu, você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail <a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a>.</p>
-          <h4>Retenção</h4>
-          <p>Guardamos os dados enquanto o acesso estiver ativo e pelo prazo exigido pela legislação fiscal.</p>
-        </section>
-      </div>
-    </div>
-  </div>
-</section>
+<article class="card">
+<div class="cover c-silent"><span class="lang">English · Livro digital + bônus</span>
+<h3>40 Days of Silent Journey</h3><p>Calma e limites sem culpa, 15 minutos por dia</p></div>
+<div class="body">
+<p>Livro digital de 40 dias para mulheres que querem recuperar a calma, colocar limites sem culpa e organizar a própria vida — com reflexões diárias, orações e 7 bônus inclusos.</p>
+<ul class="checks">
+<li><svg width="18" height="18" style="color:#C2185B"><use href="#i-check"/></svg>40 capítulos, cerca de 15 min por dia</li>
+<li><svg width="18" height="18" style="color:#C2185B"><use href="#i-check"/></svg>7 bônus inclusos no acesso</li>
+<li><svg width="18" height="18" style="color:#C2185B"><use href="#i-check"/></svg>Entrega imediata por e-mail</li>
+<li><svg width="18" height="18" style="color:#C2185B"><use href="#i-check"/></svg>Conteúdo em inglês</li>
+</ul>
+<div class="buy">
+<div class="price"><b>US$14.99</b><span>pagamento único</span></div>
+<small>Checkout seguro KashPay · acesso liberado no e-mail após a aprovação</small>
+<a class="btn btn-pink" href="https://pay.vsalestech.shop/checkout/checkout-1797983820364" rel="noopener">Comprar o Silent Journey</a>
+</div></div></article>
 
-<!-- ================= FAQ ================= -->
-<section class="sec" id="duvidas" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><h2>Dúvidas frequentes</h2><p>Não encontrou sua resposta? Fale com o atendimento.</p></div>
-    <div class="faq">
-      <details><summary>Recebo algum produto físico?</summary><p>Não. Todos os produtos são webapps, acessados pelo link enviado ao seu e-mail.</p></details>
-      <details><summary>Em quanto tempo recebo o acesso?</summary><p>Normalmente em poucos minutos após a aprovação do pagamento. Se não chegar, confira o spam ou escreva para o atendimento.</p></details>
-      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O webapp abre no navegador do celular ou do computador.</p></details>
-      <details><summary>Como cancelo uma assinatura?</summary><p>Envie um e-mail pedindo o cancelamento. Não há multa nem fidelidade.</p></details>
-      <details><summary>Que nome aparece na fatura?</summary><p>Aparece VSALES TECH ou o nome do webapp comprado. Em caso de dúvida, fale com o atendimento antes de contestar a cobrança.</p></details>
-      <details><summary>O conteúdo substitui um profissional de saúde?</summary><p>Não. O conteúdo é educativo e não substitui orientação médica, nutricional ou de educação física.</p></details>
-    </div>
-  </div>
-</section>
+<article class="card">
+<div class="cover c-yaourt"><span class="lang">Français · Webapp</span>
+<h3>Yaourt Bariatrique</h3><p>Iogurte caseiro e saciedade na rotina</p></div>
+<div class="body">
+<p>Programa digital educativo com receitas de iogurte caseiro e orientações de rotina alimentar para quem busca se sentir saciado por mais tempo, direto no navegador.</p>
+<ul class="checks">
+<li><svg width="18" height="18" style="color:#C26A1B"><use href="#i-check"/></svg>Receitas passo a passo em vídeo</li>
+<li><svg width="18" height="18" style="color:#C26A1B"><use href="#i-check"/></svg>Rotina alimentar organizada</li>
+<li><svg width="18" height="18" style="color:#C26A1B"><use href="#i-check"/></svg>Acesso imediato por e-mail</li>
+<li><svg width="18" height="18" style="color:#C26A1B"><use href="#i-check"/></svg>Conteúdo em francês</li>
+</ul>
+<div class="buy">
+<div class="price"><b>€19.99</b><span>pagamento único</span></div>
+<small>Checkout seguro · acesso liberado no e-mail após a aprovação</small>
+<a class="btn btn-amber" href="https://yaourt-bariatrique-google.vercel.app/" rel="noopener">Conhecer o Yaourt Bariatrique</a>
+</div></div></article>
 
-<!-- ================= CONTACT ================= -->
-<section id="atendimento">
-  <div class="wrap contact">
-    <div class="big">
-      <h2>Fale com a gente.</h2>
-      <p>Dúvidas sobre acesso, cobranças, cancelamentos ou reembolsos. Respondemos em português, espanhol, francês e italiano.</p>
-      <a class="mail" href="mailto:salestech.v@gmail.com?subject=Atendimento%20VSALES%20TECH">salestech.v@gmail.com</a>
-    </div>
-    <div class="side">
-      <div><b>Horário</b><span>Segunda a sexta, das 9h às 18h (Brasília)</span></div>
-      <div><b>Prazo de resposta</b><span>Até 2 dias úteis</span></div>
-      <div><b>Reembolso</b><span>Até 7 dias após cada cobrança</span></div>
-      <a class="btn btn-ink" href="mailto:salestech.v@gmail.com?subject=Atendimento%20VSALES%20TECH">Escrever para o atendimento</a>
-    </div>
-  </div>
+</div>
+<p style="color:var(--muted);font-size:14.5px;margin-top:26px;max-width:78ch">Conteúdo exclusivamente educativo: nossos webapps não fazem diagnóstico, não indicam tratamento e não substituem médicos, nutricionistas ou outros profissionais de saúde. Resultados variam de pessoa para pessoa e não são garantidos.</p>
+</div></section>
+
+<section id="como-funciona"><div class="wrap"><div class="how">
+<h2>Do pagamento ao acesso em poucos minutos.</h2>
+<p>Todos os produtos são digitais. Não há envio físico nem instalação — o acesso chega no seu e-mail.</p>
+<ol class="steps">
+<li><b>Escolha o webapp</b><span>Veja o que cada programa inclui e o preço.</span></li>
+<li><b>Pague com segurança</b><span>Checkout seguro com cartão, no valor exato anunciado.</span></li>
+<li><b>Receba o acesso</b><span>O link chega no seu e-mail após a aprovação.</span></li>
+<li><b>Abra no navegador</b><span>Celular ou computador, sem baixar nada.</span></li>
+</ol>
+</div></div></section>
+
+<section class="sec" id="empresa"><div class="wrap company">
+<div>
+<div class="sec-head" style="margin-bottom:22px"><div class="kick">A empresa</div>
+<h2>Uma empresa brasileira de produtos digitais.</h2></div>
+<p>A VSALES TECH Comércio de Produtos Digitais LTDA cria e comercializa webapps educativos sobre rotina, alimentação, bem-estar e hábitos. Transformamos orientações práticas em programas organizados, fáceis de acessar e de seguir.</p>
+<p>Atendemos clientes no Brasil e em outros países, com conteúdo em francês e inglês.</p>
+<div class="values">
+<div class="value"><span class="vi"><svg width="22" height="22" stroke="#0D1526"><use href="#i-book"/></svg></span><div><b>Conteúdo educativo</b><span>Ensinamos hábitos e organizamos rotinas. Não fazemos diagnóstico, não indicamos tratamento e não prometemos resultados.</span></div></div>
+<div class="value"><span class="vi"><svg width="22" height="22" stroke="#0D1526"><use href="#i-eye"/></svg></span><div><b>Transparência</b><span>O que está nesta página é o que você recebe, com preço e regras de reembolso claros antes da compra.</span></div></div>
+<div class="value"><span class="vi"><svg width="22" height="22" stroke="#0D1526"><use href="#i-chat"/></svg></span><div><b>Atendimento de verdade</b><span>Dúvidas, cancelamentos e reembolsos resolvidos por e-mail em até 2 dias úteis.</span></div></div>
+</div></div>
+<article class="card-id" aria-labelledby="cid">
+<header><b id="cid">Dados da empresa</b><span>Brasil</span></header>
+<dl>
+<div class="r"><dt>Razão social</dt><dd>VSALES TECH COMERCIO DE PRODUTOS DIGITAIS LTDA</dd></div>
+<div class="r"><dt>Nome fantasia</dt><dd>VSALES TECH</dd></div>
+<div class="r"><dt>CNPJ</dt><dd>69.193.751/0001-78</dd></div>
+<div class="r"><dt>Endereço</dt><dd>R. Baturité, 1801, Sala 04, Mangueiral, Horizonte - CE, 62880-602</dd></div>
+<div class="r"><dt>Atendimento</dt><dd><a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a></dd></div>
+<div class="r"><dt>Entrega</dt><dd>Digital, por e-mail</dd></div>
+</dl></article>
+</div></section>
+
+<section class="sec" id="politicas" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div class="kick">Políticas</div>
+<h2>Regras claras antes da compra.</h2>
+<p>Reembolso, termos de uso e privacidade que valem para todas as compras dos nossos produtos.</p></div>
+<div class="pol">
+<div class="pol-tabs" role="tablist" aria-label="Políticas">
+<button role="tab" aria-selected="true" aria-controls="p-reembolso" id="t-reembolso">Reembolso e cancelamento</button>
+<button role="tab" aria-selected="false" aria-controls="p-termos" id="t-termos">Termos de uso</button>
+<button role="tab" aria-selected="false" aria-controls="p-privacidade" id="t-privacidade">Privacidade</button>
+</div>
+<div class="pol-body">
+<section id="p-reembolso" role="tabpanel" aria-labelledby="t-reembolso">
+<h3>Reembolso e cancelamento</h3><p class="upd">Atualizada em 23 de dezembro de 2026</p>
+<div class="highlight"><b>Reembolso integral em até 7 dias</b> após a compra, sem precisar explicar o motivo, conforme o artigo 49 do Código de Defesa do Consumidor.</div>
+<h4>Como pedir</h4>
+<p>Envie um e-mail para <a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a> com o e-mail usado na compra e o nome do produto. Respondemos em até 2 dias úteis.</p>
+<h4>Como o valor é devolvido</h4>
+<p>O estorno é feito pelo mesmo meio de pagamento da compra. O prazo para o valor aparecer depende da operadora ou do banco: normalmente até 2 faturas no cartão.</p>
+<h4>Após o reembolso</h4>
+<p>O acesso ao produto é encerrado quando o reembolso é aprovado.</p>
 </section>
+<section id="p-termos" role="tabpanel" aria-labelledby="t-termos" hidden>
+<h3>Termos de uso</h3><p class="upd">Atualizados em 23 de dezembro de 2026</p>
+<h4>Quem vende</h4>
+<p>VSALES TECH COMERCIO DE PRODUTOS DIGITAIS LTDA, CNPJ 69.193.751/0001-78, R. Baturité, 1801, Sala 04, Mangueiral, Horizonte - CE, 62880-602, Brasil.</p>
+<h4>O que você compra</h4>
+<p>Uma licença pessoal e intransferível de acesso a um produto digital educativo (webapp ou livro digital), entregue por e-mail. O conteúdo não pode ser copiado, revendido ou compartilhado.</p>
+<h4>Natureza do conteúdo</h4>
+<p>Os produtos têm caráter exclusivamente educativo e informativo. Não fazem diagnóstico, não indicam tratamento e não substituem médicos, nutricionistas ou educadores físicos. Antes de mudar sua alimentação ou começar atividades físicas, consulte um profissional de saúde. Os resultados variam de pessoa para pessoa e não são garantidos.</p>
+<h4>Pagamento e preços</h4>
+<p>Os preços aparecem nesta página e são confirmados no checkout antes da compra, com a moeda correspondente a cada produto.</p>
+<h4>Disponibilidade</h4>
+<p>Mantemos os webapps disponíveis o tempo todo. Manutenções planejadas são avisadas por e-mail.</p>
+<h4>Alterações e foro</h4>
+<p>Estes termos podem ser atualizados; vale sempre a versão publicada nesta página. Aplica-se a legislação brasileira e fica eleito o foro do domicílio do consumidor.</p>
+</section>
+<section id="p-privacidade" role="tabpanel" aria-labelledby="t-privacidade" hidden>
+<h3>Política de privacidade</h3><p class="upd">Atualizada em 23 de dezembro de 2026</p>
+<h4>Dados que coletamos</h4>
+<p>Nome, e-mail, país e dados da transação (produto, valor e data). Os dados do cartão são processados pela plataforma de checkout; nós não temos acesso a eles.</p>
+<h4>Para que usamos</h4>
+<ul><li>Liberar o acesso ao produto comprado.</li><li>Prestar atendimento e processar cancelamentos e reembolsos.</li><li>Cumprir obrigações fiscais e legais.</li></ul>
+<h4>Compartilhamento</h4>
+<p>Somente com os parceiros necessários para a compra e a entrega: plataforma de checkout, processadores de pagamento e hospedagem. Não vendemos dados pessoais.</p>
+<h4>Seus direitos</h4>
+<p>Pela LGPD e pelo RGPD europeu, você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail <a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a>.</p>
+<h4>Retenção</h4>
+<p>Guardamos os dados enquanto o acesso estiver ativo e pelo prazo exigido pela legislação fiscal.</p>
+</section>
+</div></div>
+</div></section>
+
+<section class="sec" id="duvidas" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div class="kick">Dúvidas</div><h2>Dúvidas frequentes</h2>
+<p>Não encontrou sua resposta? Fale com o atendimento.</p></div>
+<div class="faq">
+<details><summary>Recebo algum produto físico?</summary><p>Não. Todos os produtos são digitais, acessados pelo link enviado ao seu e-mail.</p></details>
+<details><summary>Em quanto tempo recebo o acesso?</summary><p>Normalmente em poucos minutos após a aprovação do pagamento. Se não chegar, confira o spam ou escreva para o atendimento.</p></details>
+<details><summary>Preciso instalar alguma coisa?</summary><p>Não. Os webapps abrem no navegador do celular ou do computador.</p></details>
+<details><summary>Como peço reembolso?</summary><p>Envie um e-mail para o atendimento em até 7 dias após a compra. Devolvemos o valor integral, sem precisar explicar o motivo.</p></details>
+<details><summary>Que nome aparece na fatura?</summary><p>Aparece VSALES TECH ou o nome do produto comprado. Em caso de dúvida, fale com o atendimento antes de contestar a cobrança.</p></details>
+<details><summary>O conteúdo substitui um profissional de saúde?</summary><p>Não. O conteúdo é educativo e não substitui orientação médica, nutricional ou de educação física.</p></details>
+</div></div></section>
+
+<section id="atendimento"><div class="wrap contact">
+<div class="big">
+<h2>Fale com a gente.</h2>
+<p>Dúvidas sobre acesso, cobranças, cancelamentos ou reembolsos. Respondemos em português, francês e inglês.</p>
+<a class="mail" href="mailto:salestech.v@gmail.com?subject=Atendimento%20VSALES%20TECH">salestech.v@gmail.com</a>
+</div>
+<div class="side">
+<div><b>Horário</b><span>Segunda a sexta, das 9h às 18h (Brasília)</span></div>
+<div><b>Prazo de resposta</b><span>Até 2 dias úteis</span></div>
+<div><b>Reembolso</b><span>Até 7 dias após a compra</span></div>
+<a class="btn btn-dark" href="mailto:salestech.v@gmail.com?subject=Atendimento%20VSALES%20TECH">Escrever para o atendimento</a>
+</div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <b>VSALES TECH COMERCIO DE PRODUTOS DIGITAIS LTDA</b>
-        CNPJ 69.193.751/0001-78<br>R. Baturité, 1801, Sala 04, Mangueiral<br>Horizonte - CE, 62880-602, Brasil
-        <div class="pay" aria-label="Formas de pagamento"><span>PayPal</span><span>Visa</span><span>Mastercard</span></div>
-      </div>
-      <div><b>Políticas</b><ul><li><a href="#politicas" data-pol="reembolso">Reembolso e cancelamento</a></li><li><a href="#politicas" data-pol="termos">Termos de uso</a></li><li><a href="#politicas" data-pol="privacidade">Privacidade</a></li></ul></div>
-      <div><b>Atendimento</b><ul><li><a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a></li><li>Seg. a sex., 9h às 18h</li></ul></div>
-    </div>
-    <p class="fine">© 2026 VSALES TECH. Os webapps têm caráter educativo e não substituem orientação de profissionais de saúde. Resultados variam de pessoa para pessoa.</p>
-  </div>
-</footer>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>VSALES TECH COMERCIO DE PRODUTOS DIGITAIS LTDA</b>
+CNPJ 69.193.751/0001-78<br>R. Baturité, 1801, Sala 04, Mangueiral<br>Horizonte - CE, 62880-602, Brasil
+<div class="pay" aria-label="Formas de pagamento"><span>Visa</span><span>Mastercard</span><span>Cartão internacional</span></div></div>
+<div><b>Produtos</b><ul>
+<li><a href="https://pay.vsalestech.shop/checkout/checkout-1797989146121">Protocolo Vitalité — €27</a></li>
+<li><a href="https://pay.vsalestech.shop/checkout/checkout-1797983820364">40 Days of Silent Journey — US$14.99</a></li>
+<li><a href="https://yaourt-bariatrique-google.vercel.app/">Yaourt Bariatrique — €19.99</a></li>
+</ul></div>
+<div><b>Políticas e atendimento</b><ul>
+<li><a href="#politicas" data-pol="reembolso">Reembolso e cancelamento</a></li>
+<li><a href="#politicas" data-pol="termos">Termos de uso</a></li>
+<li><a href="#politicas" data-pol="privacidade">Privacidade</a></li>
+<li><a href="mailto:salestech.v@gmail.com">salestech.v@gmail.com</a></li>
+</ul></div>
+</div>
+<p class="fine">© 2026 VSALES TECH. Os produtos têm caráter educativo e não substituem orientação de profissionais de saúde. Resultados variam de pessoa para pessoa.</p>
+</div></footer>
 
 <script>
-/* =====================================================================
-   CONFIGURAÇÃO DOS WEBAPPS
-   price: ex. "€ 39,90" (deixe "" para mostrar "Preço no checkout")
-   period: "mês" para assinatura, "" para pagamento único
-   links: link do checkout (Snapp) por idioma; vazio = botão desativado
-   ===================================================================== */
-const APPS = [
-  { id:"vitalapp", icon:"i-sun", name:"VitalApp", short:"Rotina guiada de alimentação, exercícios e sono", tag:"Programa principal",
-    price:"", period:"mês",
-    desc:"Programa digital com rotinas diárias de alimentação equilibrada, exercícios leves, qualidade do sono e controle do estresse, organizado por semanas para você avançar no seu ritmo.",
-    items:["Rotina diária organizada por semanas","Orientações de alimentação equilibrada","Exercícios leves para fazer em casa","Dicas de sono e controle do estresse","Acompanhamento de hábitos no app"],
-    screen:"vital", links:{es:"",fr:"",it:""} },
-  { id:"glucoapp", icon:"i-leaf", name:"GlucoApp", short:"Menos açúcar na alimentação do dia a dia", tag:"Alimentação",
-    price:"", period:"",
-    desc:"Guia prático para diminuir o açúcar da alimentação, com receitas, substituições simples e planejamento de refeições.",
-    items:["Receitas sem açúcar adicionado","Lista de substituições","Planejamento de refeições","Registro de hábitos alimentares"],
-    screen:"gluco", links:{es:"",fr:"",it:""} },
-  { id:"acelerador", icon:"i-cal", name:"Acelerador", short:"Plano de 30 dias, complemento do GlucoApp", tag:"Complemento",
-    price:"", period:"",
-    desc:"Plano progressivo de 30 dias para consolidar uma alimentação com menos açúcar, semana a semana.",
-    items:["Cardápios semanais","Lista de compras pronta","Metas progressivas por semana","Dicas para manter a consistência"],
-    screen:"acel", links:{es:"",fr:"",it:""} },
-  { id:"taurusvital", icon:"i-dumb", name:"TaurusVital", short:"Treinos por nível, em casa ou na academia", tag:"Treino",
-    price:"", period:"",
-    desc:"Programa de treinos organizado por nível, com demonstração em vídeo de cada exercício.",
-    items:["Treinos iniciante, intermediário e avançado","Vídeos demonstrativos","Aquecimento e alongamento","Alimentação para quem treina"],
-    screen:"taurus", links:{es:"",fr:"",it:""} },
-  { id:"bullmode", icon:"i-target", name:"BullMode", short:"Disciplina, foco e rotina", tag:"Hábitos",
-    price:"", period:"",
-    desc:"Programa para organizar o dia, construir hábitos consistentes e cuidar do sono e da energia.",
-    items:["Rotina matinal e construção de hábitos","Organização do dia e foco","Qualidade do sono","Gestão de energia"],
-    screen:"bull", links:{es:"",fr:"",it:""} }
-];
-const LANGS={es:"Español",fr:"Français",it:"Italiano"};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ck='<svg width="18" height="18" style="color:#0E9F8E"><use href="#i-check"/></svg>';
-
-const SCREENS={
- vital:`<div class="app"><div class="app-top"><b>VitalApp</b><span class="av">TR</span></div>
-   <div class="chip-row"><span class="chip">Sem 1</span><span class="chip on">Sem 2</span><span class="chip">Sem 3</span><span class="chip">Sem 4</span></div>
-   <div class="ring-card"><svg width="50" height="50" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="28" cy="28" r="23" fill="none" stroke="#0E9F8E" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="54" transform="rotate(-90 28 28)"/></svg><div><b>Semana 2</b><small>5 de 8 tarefas da semana</small></div></div>
-   <ul class="tasks"><li class="task done"><span class="box"><svg width="14" height="14" style="color:#fff"><use href="#i-check"/></svg></span><span>Almoço com prato colorido</span></li><li class="task done"><span class="box"><svg width="14" height="14" style="color:#fff"><use href="#i-check"/></svg></span><span>Alongamento de 10 min</span></li><li class="task"><span class="box"></span><span>Respiração antes de dormir</span></li></ul>
-   <div class="mini-stats"><div class="mini"><small>Sono</small><b>7h 05</b><div class="bar"><i style="width:78%"></i></div></div><div class="mini sand"><small>Estresse</small><b>Baixo</b><div class="bar"><i style="width:35%"></i></div></div></div>
-   <div class="tabbar"><span class="on">Hoje</span><span>Semanas</span><span>Hábitos</span><span>Perfil</span></div></div>`,
- gluco:`<div class="app"><div class="app-top"><b>GlucoApp</b><span class="av">TR</span></div>
-   <div class="chip-row"><span class="chip on">Café</span><span class="chip">Almoço</span><span class="chip">Jantar</span><span class="chip">Lanches</span></div>
-   <div class="recipe"><div class="ph"></div><div class="meta"><b>Panqueca de aveia e banana</b><small style="color:#5A6782">15 min · sem açúcar adicionado</small></div></div>
-   <b style="font-size:13px">Trocas simples</b>
-   <div class="swap"><s>Refrigerante</s><span>Água com limão</span></div>
-   <div class="swap"><s>Açúcar no café</s><span>Canela</span></div>
-   <div class="tabbar"><span class="on">Receitas</span><span>Trocas</span><span>Plano</span><span>Perfil</span></div></div>`,
- acel:`<div class="app"><div class="app-top"><b>Acelerador</b><span class="av">TR</span></div>
-   <div class="app-hello">Plano de 30 dias · dia 14</div>
-   <div class="grid30">${Array.from({length:30},(_,i)=>`<i class="${i<13?'d':i===13?'t':''}">${i+1}</i>`).join("")}</div>
-   <div class="mini"><small>Meta da semana 2</small><b>Café da manhã sem açúcar</b><div class="bar"><i style="width:60%"></i></div></div>
-   <div class="swap"><span>Lista de compras</span><b>12 itens</b></div>
-   <div class="tabbar"><span class="on">Plano</span><span>Cardápio</span><span>Compras</span><span>Perfil</span></div></div>`,
- taurus:`<div class="app"><div class="app-top"><b>TaurusVital</b><span class="av">TR</span></div>
-   <div class="level"><span>Iniciante</span><span class="on">Intermed.</span><span>Avançado</span></div>
-   <b style="font-size:13px">Treino de hoje · 35 min</b>
-   <div class="ex"><span class="th"><svg width="18" height="18" style="color:#fff"><use href="#i-play"/></svg></span><div><b>Agachamento</b><small>3 x 12</small></div></div>
-   <div class="ex"><span class="th"><svg width="18" height="18" style="color:#fff"><use href="#i-play"/></svg></span><div><b>Flexão inclinada</b><small>3 x 10</small></div></div>
-   <div class="ex"><span class="th"><svg width="18" height="18" style="color:#fff"><use href="#i-play"/></svg></span><div><b>Prancha</b><small>3 x 30 s</small></div></div>
-   <div class="tabbar"><span class="on">Treinos</span><span>Vídeos</span><span>Progresso</span><span>Perfil</span></div></div>`,
- bull:`<div class="app"><div class="app-top"><b>BullMode</b><span class="av">TR</span></div>
-   <div class="app-hello">Rotina da manhã</div>
-   <ul class="timeline"><li class="ok"><b>06:30 · Acordar sem soneca</b><small>Feito</small></li><li class="ok"><b>06:40 · Água e luz natural</b><small>Feito</small></li><li><b>07:00 · Planejar 3 prioridades</b><small>Agora</small></li><li><b>12:30 · Pausa sem tela</b><small>Mais tarde</small></li></ul>
-   <div class="mini sand"><small>Sequência de foco</small><b>9 dias</b><div class="bar"><i style="width:90%"></i></div></div>
-   <div class="tabbar"><span class="on">Dia</span><span>Hábitos</span><span>Sono</span><span>Perfil</span></div></div>`
-};
-
-const list=document.getElementById("scList"), panel=document.getElementById("scPanel");
-const priceTxt=a=>a.price?esc(a.price):"Preço no checkout";
-list.innerHTML=APPS.map((a,i)=>`<button class="sc-tab" role="tab" id="tab-${a.id}" aria-selected="${i===0}" aria-controls="scPanel" data-i="${i}">
-  <span class="sc-ico"><svg width="22" height="22" stroke="#0B7F72"><use href="#${a.icon}"/></svg></span>
-  <span><b>${esc(a.name)}</b><small>${esc(a.short)}</small></span>
-  <span class="pr">${a.price?esc(a.price):""}</span></button>`).join("");
-
-function render(i){
-  const a=APPS[i];
-  list.querySelectorAll(".sc-tab").forEach((t,j)=>t.setAttribute("aria-selected",j===i));
-  panel.setAttribute("aria-labelledby","tab-"+a.id);
-  const terms=a.period
-    ?`Assinatura com renovação automática a cada ${esc(a.period)}. Cancele quando quiser por e-mail, sem multa. Acesso imediato por e-mail. Reembolso em até 7 dias após cada cobrança (<a href="#politicas">ver política</a>).`
-    :`Pagamento único. Acesso imediato por e-mail. Reembolso em até 7 dias (<a href="#politicas">ver política</a>).`;
-  panel.innerHTML=`
-    <div class="phone"><div class="screen">${SCREENS[a.screen]}</div></div>
-    <div class="sc-info">
-      <span class="tag">${esc(a.tag)}</span>
-      <h3>${esc(a.name)}</h3>
-      <p>${esc(a.desc)}</p>
-      <h4>O que você encontra</h4>
-      <ul class="checks">${a.items.map(t=>`<li>${ck}<span>${esc(t)}</span></li>`).join("")}</ul>
-      <form class="buybox" onsubmit="return false">
-        <div class="price"><b class="${a.price?"":"np"}">${priceTxt(a)}</b><span>${a.price?(a.period?"por "+esc(a.period):"pagamento único"):""}</span></div>
-        <fieldset class="langs"><legend>Escolha o idioma do conteúdo</legend>
-          ${Object.entries(LANGS).map(([k,v])=>`<label><input type="radio" name="lang" value="${k}"><span>${v}</span></label>`).join("")}
-        </fieldset>
-        <a class="btn btn-teal" href="#" aria-disabled="true" data-buy>Escolha um idioma</a>
-        <p class="terms">${terms}</p>
-      </form>
-    </div>`;
-  panel.classList.remove("swap-in"); void panel.offsetWidth; panel.classList.add("swap-in");
-  panel.querySelectorAll('input[name="lang"]').forEach(r=>r.addEventListener("change",()=>{
-    const b=panel.querySelector("[data-buy]"), url=a.links[r.value];
-    if(url){b.href=url;b.removeAttribute("aria-disabled");b.textContent="Comprar em "+LANGS[r.value];}
-    else{b.href="#";b.setAttribute("aria-disabled","true");b.textContent="Checkout em breve";}
-  }));
-}
-list.addEventListener("click",e=>{const t=e.target.closest(".sc-tab"); if(t) render(+t.dataset.i);});
-list.addEventListener("keydown",e=>{
-  if(!["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)) return;
-  e.preventDefault();
-  const cur=[...list.children].findIndex(t=>t.getAttribute("aria-selected")==="true");
-  const n=(cur+(e.key==="ArrowDown"||e.key==="ArrowRight"?1:-1)+APPS.length)%APPS.length;
-  render(n); list.children[n].focus();
-});
-panel.addEventListener("click",e=>{ if(e.target.closest('[data-buy][aria-disabled="true"]')) e.preventDefault(); });
-render(0);
-
-/* Hero interactive checklist */
-const tasks=[...document.querySelectorAll("#heroTasks .task")], ring=document.getElementById("heroRing"), cnt=document.getElementById("heroCount");
-function upd(){const d=tasks.filter(t=>t.classList.contains("done")).length; ring.style.strokeDashoffset=144.5*(1-d/tasks.length); cnt.textContent=`${d} de ${tasks.length} concluídas`;}
+const tasks=[...document.querySelectorAll("#heroTasks .task")],ring=document.getElementById("heroRing"),cnt=document.getElementById("heroCount");
+function upd(){const d=tasks.filter(t=>t.classList.contains("done")).length;ring.style.strokeDashoffset=144.5*(1-d/tasks.length);cnt.textContent=d+" de "+tasks.length+" concluídas";}
 tasks.forEach(t=>{const tog=()=>{t.classList.toggle("done");t.setAttribute("aria-checked",t.classList.contains("done"));upd();};
-  t.addEventListener("click",tog); t.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();tog();}});});
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  [0,1,2].forEach((k,i)=>setTimeout(()=>{tasks[k].classList.add("done");tasks[k].setAttribute("aria-checked","true");upd();},900+i*550));
-} else {[0,1,2].forEach(k=>tasks[k].classList.add("done")); upd();}
-
-/* Policy tabs */
+t.addEventListener("click",tog);t.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();tog();}});});
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){[0,1,2].forEach((k,i)=>setTimeout(()=>{tasks[k].classList.add("done");tasks[k].setAttribute("aria-checked","true");upd();},900+i*550));}
+else{[0,1,2].forEach(k=>tasks[k].classList.add("done"));upd();}
 const ptabs=[...document.querySelectorAll(".pol-tabs [role=tab]")];
 function openPol(id){ptabs.forEach(b=>{const on=b.id==="t-"+id;b.setAttribute("aria-selected",on);document.getElementById(b.getAttribute("aria-controls")).hidden=!on;});}
 ptabs.forEach(b=>b.addEventListener("click",()=>openPol(b.id.slice(2))));
